@@ -44,7 +44,7 @@ LocationPingedEvent.
 }
 ```
 
-_(Note: These coordinates place the truck right in Palembang. We'll use South Sumatra as our test region.)___
+_(Note: These coordinates place the truck right in Palembang. We'll use South Sumatra as our test region.)_
 
 ## Component Specifications
 
