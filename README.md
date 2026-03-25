@@ -21,7 +21,7 @@ prefer to start simple) communicating entirely through RabbitMQ.
 
 ## Tech Stack
 
-- **Language & Framework**: Java 17+, Spring Boot 3.x
+- **Language & Framework**: Java 17+, Spring Boot 4.x, TypeScript, Node.js
 - **Messaging**: Spring Boot Starter AMQP (RabbitMQ)
 - **Database**: PostgreSQL with PostGIS extension for geospatial queries
 - **Infrastructure**: Docker (to run RabbitMQ and PostgreSQL locally without polluting your system).
