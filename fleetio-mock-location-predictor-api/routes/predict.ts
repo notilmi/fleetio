@@ -7,11 +7,15 @@ const predictorService = new MockTruckLocationPredictor()
 
 /* GET home page. */
 router.post('/', async (req: express.Request, res: express.Response, next: express.NextFunction) => {
-    const predictionParams = predictLocationParamsSchema.parse(req.body)
+    try {
+        const predictionParams = predictLocationParamsSchema.parse(req.body)
 
-    const predictedLocation = await predictorService.predictLocation(predictionParams)
+        const predictedLocation = await predictorService.predictLocation(predictionParams)
 
-    res.json(predictedLocation);
+        res.json(predictedLocation);
+    } catch (err) {
+        next(err)
+    }
 });
 
 export default router;
