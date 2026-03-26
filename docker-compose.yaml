@@ -10,7 +10,26 @@ services:
       POSTGRES_USER: fleetio
       POSTGRES_PASSWORD: fleetio
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgis_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  postgres:
+    image: postgis/postgis:16-3.5-alpine
+    container_name: fleetio-postgres
+    restart: unless-stopped
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: fleetio
+      POSTGRES_USER: fleetio
+      POSTGRES_PASSWORD: fleetio
+    volumes:
+      - postgres_data_core:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 10s
@@ -38,6 +57,7 @@ services:
       start_period: 10s
 
 volumes:
-  postgres_data:
+  postgres_data_core:
+  postgis_data:
   rabbitmq_data:
 

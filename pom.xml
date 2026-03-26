@@ -37,5 +37,6 @@
     <modules>
         <module>fleetio-common</module>
         <module>fleetio-producer</module>
+        <module>fleetio-consumer</module>
     </modules>
 </project>

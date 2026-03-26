@@ -26,7 +26,7 @@ public class FleetSimulatorProducer {
     // Use concurrent collections because simulation runs in parallel stream
     private final List<UUID> truckIds = Collections.synchronizedList(new ArrayList<>());
     private final Map<UUID, LastKnownPosition> trucksLastKnownLocation = new ConcurrentHashMap<>(); // Map of Truck ID to Last Known Location ID
-    private final Integer FLEET_COUNT = 10;
+    private final Integer FLEET_COUNT = 25;
 
 
     private final LocationPredictionClient locationPredictionClient;
